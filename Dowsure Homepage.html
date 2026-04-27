@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Dowsure · FastPay 极速回款</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #0a1f44;
+    --ink-soft: #425273;
+    --ink-dim: #6b7896;
+    --line: #e7eaf2;
+    --line-soft: #f1f3f9;
+    --brand: #F40064;
+    --brand-deep: #b8004c;
+    --brand-soft: #ffd6e6;
+    --accent: #ff6b9a;
+    --pill-bg: #f4f6fb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--ink); font-family: 'Sora','Noto Sans SC', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--brand); color: #fff; }
+
+  /* ============ Layout ============ */
+  .page { position: relative; }
+  .ribbon-layer {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .ribbon-layer svg { display: block; width: 100%; height: 100%; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ============ Nav ============ */
+  nav.top {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(231,234,242,0.6);
+    background: rgba(255,255,255,0.86);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  nav.top .row { display: flex; align-items: center; gap: 36px; }
+  .logo {
+    font-weight: 800; font-size: 22px; letter-spacing: -0.02em;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .partner-logo {
+    display: inline-flex;
+    align-items: center;
+    width: min(360px, 38vw);
+    min-width: 280px;
+  }
+  .partner-logo img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .logo-mark {
+    width: 28px; height: 28px;
+    background: linear-gradient(135deg, #F40064 0%, #ff3d8a 55%, #ff8aa8 100%);
+    border-radius: 8px;
+    box-shadow: 0 6px 20px -6px rgba(244,0,100,0.5);
+  }
+  .nav-links { display: flex; gap: 28px; flex: 1; }
+  .nav-links a {
+    font-size: 14.5px; font-weight: 500; color: var(--ink-soft);
+    display: flex; align-items: center; gap: 4px;
+    transition: color .15s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links a svg { width: 10px; height: 10px; opacity: .6; }
+  .nav-cta { display: flex; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 14px; font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all .18s;
+    white-space: nowrap;
+  }
+  .btn-ghost {
+    background: rgba(255,255,255,0.7);
+    border-color: var(--line);
+    color: var(--ink);
+  }
+  .btn-ghost:hover { background: #fff; border-color: var(--ink-dim); }
+  .btn-primary {
+    background: var(--ink);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--brand); }
+  .btn-primary svg { width: 12px; height: 12px; }
+
+  /* ============ Hero ============ */
+  section.hero {
+    position: relative;
+    padding: 88px 0 120px;
+    min-height: 720px;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 500; color: var(--ink-soft);
+    margin-bottom: 28px;
+  }
+  .eyebrow .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #16c784;
+    box-shadow: 0 0 0 4px rgba(22,199,132,0.18);
+    animation: pulse 2.4s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(22,199,132,0.18); }
+    50% { box-shadow: 0 0 0 7px rgba(22,199,132,0.05); }
+  }
+  .eyebrow .num {
+    color: var(--brand); font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  h1.headline {
+    font-size: clamp(40px, 5.4vw, 76px);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+    max-width: 880px;
+    margin-bottom: 28px;
+    text-wrap: pretty;
+  }
+  h1.headline .accent {
+    background: linear-gradient(100deg, #F40064 0%, #ff3d8a 50%, #ff8aa8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .sub {
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 560px;
+    margin-bottom: 40px;
+    font-weight: 400;
+  }
+  .cta-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 64px; }
+  .btn-cta-primary {
+    background: var(--brand);
+    color: #fff;
+    padding: 14px 24px;
+    font-size: 15px;
+    box-shadow: 0 12px 30px -10px rgba(244,0,100,0.55);
+  }
+  .btn-cta-primary:hover { background: var(--brand-deep); transform: translateY(-1px); }
+  .btn-cta-ghost {
+    background: #fff; color: var(--ink);
+    border-color: var(--line);
+    padding: 14px 22px;
+    font-size: 15px;
+  }
+  .btn-cta-ghost:hover { border-color: var(--ink); }
+  .micro-trust {
+    display: flex; gap: 20px; align-items: center;
+    font-size: 13px; color: var(--ink-dim);
+    flex-wrap: wrap;
+  }
+  .micro-trust svg { width: 14px; height: 14px; color: #16c784; }
+  .micro-trust span { display: flex; align-items: center; gap: 6px; }
+
+  /* Hero card showcase */
+  .hero-cards {
+    position: absolute;
+    right: 6%;
+    top: 180px;
+    width: 380px;
+    z-index: 2;
+  }
+  .float-card {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: 0 30px 60px -20px rgba(20,30,80,0.18), 0 0 0 1px rgba(255,255,255,0.4) inset;
+    margin-bottom: 14px;
+    animation: floaty 6s ease-in-out infinite;
+  }
+  .float-card.c2 { animation-delay: -2s; margin-left: 30px; }
+  .float-card.c3 { animation-delay: -4s; margin-left: 12px; }
+  @keyframes floaty {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .fc-row { display: flex; align-items: center; justify-content: space-between; }
+  .fc-label { font-size: 12px; color: var(--ink-dim); font-weight: 500; }
+  .fc-amount {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px; font-weight: 600; letter-spacing: -0.02em;
+    margin-top: 4px;
+  }
+  .fc-amount.green { color: #16c784; }
+  .fc-meta { font-size: 11.5px; color: var(--ink-dim); margin-top: 8px; display: flex; gap: 8px; align-items: center; }
+  .fc-pill {
+    background: rgba(22,199,132,0.1); color: #0a8a5b;
+    padding: 3px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 600;
+  }
+  .fc-platform-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: grid; place-items: center;
+    color: #fff; font-weight: 700; font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  /* ============ Official partner ============ */
+  section.official {
+    position: relative;
+    padding: 96px 0 112px;
+  }
+  .official-panel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    padding: 44px;
+    color: var(--ink);
+    background: rgba(255,255,255,0.82);
+    border: 1px solid rgba(231,234,242,0.92);
+    box-shadow: 0 28px 80px -56px rgba(10,31,68,0.28);
+    backdrop-filter: blur(18px);
+  }
+  .official-panel::before {
+    content: '';
+    position: absolute;
+    right: -160px;
+    top: -180px;
+    width: 460px;
+    height: 460px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(244,0,100,0.12), transparent 68%);
+    pointer-events: none;
+  }
+  .official-panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(244,0,100,0.035), transparent 46%);
+    pointer-events: none;
+  }
+  .official-panel > * { position: relative; z-index: 1; }
+  .official-grid {
+    display: block;
+    max-width: 760px;
+  }
+  .official-lockup {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .official-lockup img {
+    width: min(310px, 100%);
+    height: auto;
+    display: block;
+  }
+  .official-title {
+    font-size: clamp(30px, 3.5vw, 48px);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    max-width: 680px;
+  }
+  .official-title .accent {
+    background: linear-gradient(100deg, #ff3d8a 0%, #F40064 54%, #ff8aa8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .official-copy {
+    color: var(--ink-soft);
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 640px;
+    margin-top: 12px;
+  }
+  .official-copy strong { color: var(--ink); font-weight: 700; }
+  .official-points {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    max-width: 640px;
+    margin-top: 24px;
+  }
+  .official-point {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 62px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .official-point svg {
+    width: 20px;
+    height: 20px;
+    color: var(--brand);
+    flex-shrink: 0;
+  }
+  .official-badge {
+    width: fit-content;
+    display: grid;
+    place-items: center;
+    padding: 8px 13px;
+    border-radius: 999px;
+    background: rgba(244,0,100,0.08);
+    border: 1px solid rgba(244,0,100,0.16);
+    color: var(--brand);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ============ Logo wall ============ */
+  section.logos {
+    position: relative;
+    padding: 48px 0 64px;
+  }
+  .logos-label {
+    font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--ink-dim); font-weight: 600;
+    margin-bottom: 24px;
+  }
+  .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 32px;
+    align-items: center;
+  }
+  .logo-grid .item {
+    height: 32px;
+    display: grid; place-items: center;
+    color: var(--ink-soft);
+    font-size: 18px; font-weight: 700;
+    letter-spacing: -0.02em;
+    opacity: .55;
+    transition: opacity .2s;
+  }
+  .logo-grid .item:hover { opacity: 1; }
+
+  /* ============ Stats band ============ */
+  section.stats {
+    position: relative;
+    padding: 120px 0 100px;
+  }
+  .stats-head {
+    display: flex; justify-content: space-between; align-items: end; gap: 40px;
+    margin-bottom: 64px;
+  }
+  .section-eyebrow {
+    font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--brand); font-weight: 600;
+    margin-bottom: 14px;
+  }
+  h2.section-title {
+    font-size: clamp(32px, 3.8vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    max-width: 640px;
+    text-wrap: pretty;
+  }
+  .stats-aside {
+    font-size: 15px; color: var(--ink-soft); line-height: 1.6;
+    max-width: 320px;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .stat {
+    padding: 36px 24px 36px 0;
+    border-right: 1px solid var(--line);
+  }
+  .stat:last-child { border-right: 0; padding-right: 0; }
+  .stat .num {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(40px, 4vw, 56px);
+    font-weight: 700; letter-spacing: -0.03em;
+    line-height: 1; margin-bottom: 12px;
+  }
+  .stat .num .unit { font-size: 0.5em; color: var(--ink-dim); margin-left: 4px; font-weight: 500; }
+  .stat .desc { font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+
+  /* ============ Product showcase ============ */
+  section.product {
+    position: relative;
+    padding: 120px 0;
+  }
+  .product-head {
+    text-align: right;
+    max-width: 650px;
+    margin: 0 310px 80px auto;
+  }
+  .product-head h2 { margin: 0 0 0 auto; }
+  .product-head .sub {
+    margin: 18px 0 0 auto;
+    font-size: 17px;
+  }
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .feature-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 32px 28px;
+    transition: all .25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px -25px rgba(20,30,80,0.18);
+    border-color: transparent;
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(244,0,100,0.05));
+    opacity: 0; transition: opacity .25s;
+    pointer-events: none;
+  }
+  .feature-card:hover::before { opacity: 1; }
+  .feature-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: grid; place-items: center;
+    margin-bottom: 24px;
+    color: var(--brand);
+    background: rgba(244,0,100,0.08);
+  }
+  .feature-icon svg { width: 22px; height: 22px; }
+  .feature-card h3 {
+    font-size: 19px; font-weight: 600;
+    margin-bottom: 10px; letter-spacing: -0.01em;
+  }
+  .feature-card p {
+    font-size: 14.5px; line-height: 1.6;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+  }
+  .feature-card .ft-row {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 600;
+    color: var(--brand);
+  }
+  .feature-card .ft-row svg { width: 12px; height: 12px; transition: transform .2s; }
+  .feature-card:hover .ft-row svg { transform: translateX(3px); }
+
+  /* ============ Seller voices ============ */
+  section.testimonials {
+    position: relative;
+    padding: 96px 0 112px;
+    overflow: hidden;
+    background:
+      radial-gradient(620px 320px at 92% 10%, rgba(244,0,100,0.08), transparent 62%),
+      linear-gradient(180deg, rgba(255,255,255,0.96) 0%, #fff 42%, rgba(255,246,250,0.84) 100%);
+    z-index: 1;
+  }
+  section.testimonials::before {
+    content: '';
+    position: absolute;
+    right: -180px;
+    top: 18px;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    border: 90px solid rgba(244,0,100,0.055);
+    pointer-events: none;
+  }
+  section.testimonials::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(231,234,242,0.9), transparent);
+    pointer-events: none;
+  }
+  .testimonials-head {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 34px;
+  }
+  .testimonials-head h2 {
+    max-width: 720px;
+  }
+  .testimonial-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .testimonial-card {
+    display: block;
+    min-width: 0;
+    transition: transform .24s ease, filter .24s ease;
+    will-change: transform;
+  }
+  .testimonial-card:hover {
+    transform: translateY(-6px) scale(1.025);
+    filter: drop-shadow(0 22px 32px rgba(10,31,68,0.12));
+  }
+  .seller-photo {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 18px;
+    background: var(--pill-bg);
+    border: 1px solid rgba(231,234,242,0.85);
+  }
+  .seller-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .45s ease;
+  }
+  .testimonial-card:hover .seller-photo img {
+    transform: scale(1.045);
+  }
+  .seller-photo::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 42%;
+    background: linear-gradient(180deg, transparent, rgba(10,31,68,0.58));
+    pointer-events: none;
+  }
+  .seller-meta {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 16px;
+    color: #fff;
+    z-index: 1;
+  }
+  .seller-name {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .seller-role {
+    margin-top: 4px;
+    color: rgba(255,255,255,0.78);
+    font-size: 12px;
+  }
+  .seller-quote {
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.58;
+    margin-bottom: 14px;
+  }
+  .seller-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--brand);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .seller-link svg {
+    width: 12px;
+    height: 12px;
+    transition: transform .2s;
+  }
+  .testimonial-card:hover .seller-link svg {
+    transform: translateX(3px);
+  }
+
+  /* ============ Flow ============ */
+  section.flow {
+    position: relative;
+    padding: 120px 0;
+  }
+  .flow-wrapper {
+    background: rgba(255,255,255,0.86);
+    border: 1px solid rgba(231,234,242,0.92);
+    border-radius: 24px;
+    padding: 80px 60px;
+    color: var(--ink);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 28px 80px -56px rgba(10,31,68,0.28);
+    backdrop-filter: blur(18px);
+  }
+  .flow-wrapper::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(700px 360px at 86% 8%, rgba(244,0,100,0.09), transparent 64%),
+                linear-gradient(135deg, rgba(244,0,100,0.035), transparent 46%);
+    pointer-events: none;
+  }
+  .flow-wrapper > * { position: relative; }
+  .flow-wrapper .section-eyebrow { color: var(--brand); }
+  .flow-wrapper h2 { color: var(--ink); max-width: 580px; }
+  .flow-wrapper > p.sub { color: var(--ink-soft); max-width: 540px; margin-top: 20px; }
+  .flow-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 64px;
+    position: relative;
+  }
+  .flow-step {
+    position: relative;
+  }
+  .flow-step .step-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-dim);
+    margin-bottom: 14px;
+    letter-spacing: 0.08em;
+  }
+  .flow-step .step-title {
+    font-size: 18px; font-weight: 600;
+    margin-bottom: 10px; letter-spacing: -0.01em;
+  }
+  .flow-step .step-desc {
+    font-size: 13.5px; line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .flow-step::before {
+    content: ''; display: block;
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, rgba(244,0,100,0.7), rgba(231,234,242,0.9));
+    margin-bottom: 22px;
+  }
+  .flow-step .dot {
+    position: absolute;
+    top: -5px; left: 0;
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: #F40064;
+    box-shadow: 0 0 0 4px rgba(244,0,100,0.25);
+  }
+
+  /* ============ Final CTA ============ */
+  section.final-cta {
+    position: relative;
+    padding: 140px 0 120px;
+    text-align: center;
+  }
+  section.final-cta h2 {
+    font-size: clamp(42px, 5vw, 68px);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+    max-width: 800px;
+    margin: 0 auto 24px;
+  }
+  section.final-cta h2 .accent {
+    background: linear-gradient(100deg, #F40064, #ff8aa8);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+  }
+  section.final-cta .sub { margin: 0 auto 36px; font-size: 18px; }
+  section.final-cta .cta-row { justify-content: center; }
+
+  /* ============ Footer ============ */
+  footer {
+    position: relative;
+    border-top: 1px solid var(--line);
+    padding: 56px 0 36px;
+    z-index: 2;
+    background: #fff;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr repeat(4, 1fr);
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+  .footer-grid h4 {
+    font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--ink); font-weight: 600; margin-bottom: 16px;
+  }
+  .footer-grid ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-grid li a { font-size: 14px; color: var(--ink-soft); }
+  .footer-grid li a:hover { color: var(--ink); }
+  .footer-brand p {
+    font-size: 14px; color: var(--ink-soft); line-height: 1.6;
+    margin-top: 12px; max-width: 280px;
+  }
+  .footer-brand .partner-logo {
+    width: min(330px, 100%);
+    min-width: 0;
+  }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 28px; border-top: 1px solid var(--line);
+    font-size: 13px; color: var(--ink-dim);
+  }
+
+  /* ============ responsive ============ */
+  @media (max-width: 960px) {
+    .partner-logo { width: 260px; min-width: 0; }
+    .nav-links { display: none; }
+    .hero-cards { display: none; }
+    .official-panel { padding: 42px 24px; border-radius: 24px; }
+    .official-lockup img { width: min(290px, 100%); }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .stat { border-right: 0; border-bottom: 1px solid var(--line); padding: 28px 0; }
+    .feature-grid, .flow-steps { grid-template-columns: 1fr; }
+    .testimonials-head { flex-direction: column; align-items: flex-start; }
+    .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .stats-head { flex-direction: column; align-items: flex-start; }
+    .product-head { max-width: 640px; margin: 0 0 64px auto; }
+    .flow-wrapper { padding: 48px 28px; border-radius: 24px; }
+  }
+  @media (max-width: 640px) {
+    nav.top .row { gap: 16px; }
+    .partner-logo { width: 210px; }
+    .nav-cta .btn-ghost { display: none; }
+    .product-head { text-align: left; margin-bottom: 48px; }
+    .product-head h2,
+    .product-head .sub { margin-left: 0; }
+    .testimonial-grid { grid-template-columns: 1fr; }
+    section.testimonials { padding-bottom: 84px; }
+    .official-points { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ============ THE RIBBON: vertical flowing through every section ============ -->
+  <div class="ribbon-layer" id="ribbon-layer">
+    <svg viewBox="0 0 1600 4400" preserveAspectRatio="xMaxYMin slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Brand-aligned color stops: indigo → violet → coral → pink -->
+        <linearGradient id="ribbonG1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffd0e0"/>
+          <stop offset="25%" stop-color="#ff8aa8"/>
+          <stop offset="55%" stop-color="#F40064"/>
+          <stop offset="80%" stop-color="#b8004c"/>
+          <stop offset="100%" stop-color="#ff3d8a"/>
+        </linearGradient>
+        <linearGradient id="ribbonG2" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffb3cc" stop-opacity="0.85"/>
+          <stop offset="50%" stop-color="#F40064" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#8a0040" stop-opacity="0.9"/>
+        </linearGradient>
+        <linearGradient id="ribbonG3" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffe0ec" stop-opacity="0.75"/>
+          <stop offset="50%" stop-color="#ff6b9a" stop-opacity="0.85"/>
+          <stop offset="100%" stop-color="#F40064" stop-opacity="0.9"/>
+        </linearGradient>
+        <filter id="ribbonBlur" x="-10%" y="-10%" width="120%" height="120%">
+          <feGaussianBlur stdDeviation="0.5"/>
+        </filter>
+      </defs>
+
+      <!-- Three layered ribbons that snake top-to-bottom; offset on x to feel braided -->
+      <!-- Layer 1: warm wide ribbon (orange/pink dominant) -->
+      <path
+        d="M 1750 -80
+           C 1450 220, 1100 280, 1280 600
+           S 1700 950, 1500 1280
+           S 1100 1620, 1280 1950
+           S 1700 2300, 1500 2640
+           S 1100 2980, 1280 3320
+           S 1700 3680, 1450 4000
+           S 1180 4400, 1300 4500"
+        stroke="url(#ribbonG2)"
+        stroke-width="280"
+        stroke-linecap="round"
+        fill="none"
+        opacity="0.85"
+        filter="url(#ribbonBlur)"
+      />
+      <!-- Layer 2: cool blue/violet ribbon, woven across -->
+      <path
+        d="M 1850 -50
+           C 1500 280, 1280 350, 1420 680
+           S 1850 1020, 1640 1340
+           S 1240 1700, 1420 2020
+           S 1850 2380, 1640 2700
+           S 1240 3060, 1420 3380
+           S 1850 3760, 1600 4080
+           S 1320 4480, 1450 4540"
+        stroke="url(#ribbonG3)"
+        stroke-width="180"
+        stroke-linecap="round"
+        fill="none"
+        opacity="0.55"
+      />
+      <!-- Layer 3: thin highlight thread -->
+      <path
+        d="M 1700 0
+           C 1380 320, 1200 380, 1330 700
+           S 1740 1060, 1540 1380
+           S 1140 1740, 1330 2080
+           S 1740 2420, 1540 2740
+           S 1140 3080, 1330 3420
+           S 1740 3780, 1500 4100
+           S 1220 4500, 1350 4560"
+        stroke="url(#ribbonG1)"
+        stroke-width="60"
+        stroke-linecap="round"
+        fill="none"
+        opacity="0.9"
+      />
+      <!-- Soft background glow -->
+      <ellipse cx="1500" cy="600" rx="600" ry="380" fill="url(#ribbonG1)" opacity="0.08"/>
+      <ellipse cx="1400" cy="2200" rx="500" ry="320" fill="url(#ribbonG2)" opacity="0.06"/>
+      <ellipse cx="1500" cy="3700" rx="600" ry="380" fill="url(#ribbonG1)" opacity="0.08"/>
+    </svg>
+  </div>
+
+  <!-- ============ NAV ============ -->
+  <nav class="top">
+    <div class="container row">
+      <a href="#" class="partner-logo" aria-label="Amazon Lending × FastPay 极速回款, powered by Dowsure">
+        <img src="assets/fastpay-amazon-lending-logo.png" alt="Amazon Lending × FastPay 极速回款 Powered by Dowsure">
+      </a>
+      <div class="nav-links">
+        <a href="#">产品 <svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 4l4 4 4-4"/></svg></a>
+        <a href="#">解决方案 <svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 4l4 4 4-4"/></svg></a>
+        <a href="#">开发者 <svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 4l4 4 4-4"/></svg></a>
+        <a href="#">资源</a>
+        <a href="#">定价</a>
+      </div>
+      <div class="nav-cta">
+        <a href="#" class="btn btn-ghost">登录</a>
+        <a href="#" class="btn btn-primary">联系销售
+          <svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 6h7M6 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">
+        <span class="dot"></span>
+        全球跨境卖家正在使用 Dowsure FastPay&nbsp;·&nbsp;<span class="num">¥164B+</span>&nbsp;已加速回款
+      </div>
+      <h1 class="headline">
+        销售即回款，<br>
+        <span class="accent">赚钱快人一步。</span>
+      </h1>
+      <p class="sub">
+        基于 AI 风控与亚马逊数据的极速回款方案。 销售当天结算，资金 T+0 到账，无需等待平台回款周期 —— 让每一笔订单都成为下一次增长的现金流。
+      </p>
+      <div class="cta-row">
+        <a href="#" class="btn btn-cta-primary">免费开通
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 6h7M6 3l3 3-3 3"/></svg>
+        </a>
+        <a href="#" class="btn btn-cta-ghost">查看产品演示</a>
+      </div>
+      <div class="micro-trust">
+        <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8l3 3 7-7"/></svg> 持牌金融机构</span>
+        <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8l3 3 7-7"/></svg> 亚马逊官方合作伙伴</span>
+        <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8l3 3 7-7"/></svg> 5 分钟接入</span>
+      </div>
+    </div>
+
+    <div class="hero-cards">
+      <div class="float-card">
+        <div class="fc-row">
+          <div>
+            <div class="fc-label">FastPay · 实时到账</div>
+            <div class="fc-amount green">+ $48,920.50</div>
+            <div class="fc-meta">
+              <span class="fc-pill">已结算</span>
+              <span>Amazon US · 2 分钟前</span>
+            </div>
+          </div>
+          <div class="fc-platform-icon" style="background: linear-gradient(135deg, #ff9900, #ff6b35);">A</div>
+        </div>
+      </div>
+      <div class="float-card c2">
+        <div class="fc-row">
+          <div>
+            <div class="fc-label">订单同步</div>
+            <div class="fc-amount">€ 12,480.00</div>
+            <div class="fc-meta">
+              <span style="color:#16c784; font-weight:600;">●</span>
+              <span>342 个订单 · Amazon EU</span>
+            </div>
+          </div>
+          <div class="fc-platform-icon" style="background: linear-gradient(135deg, #F40064, #ff6b9a);">EU</div>
+        </div>
+      </div>
+      <div class="float-card c3">
+        <div class="fc-row">
+          <div>
+            <div class="fc-label">AI 风控评分</div>
+            <div class="fc-amount" style="color: var(--brand);">A+ · 96</div>
+            <div class="fc-meta">
+              <span>授信额度</span>
+              <span style="color:var(--ink); font-weight:600;">¥ 2,400,000</span>
+            </div>
+          </div>
+          <div class="fc-platform-icon" style="background: linear-gradient(135deg, #16c784, #0a8a5b);">AI</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Logo wall ============ -->
+  <section class="logos">
+    <div class="container">
+      <div class="logos-label">受到 8,000+ 跨境卖家信赖</div>
+      <div class="logo-grid">
+        <div class="item">amazon</div>
+        <div class="item" style="font-style:italic">Anker</div>
+        <div class="item">SHEIN</div>
+        <div class="item">Cider</div>
+        <div class="item">PatPat</div>
+        <div class="item">Newegg</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Stats band ============ -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats-head">
+        <div>
+          <div class="section-eyebrow">数字会说话</div>
+          <h2 class="section-title">FastPay，<br>重新定义跨境回款速度。</h2>
+        </div>
+        <p class="stats-aside">
+          从首单接入到平台领跑者，Dowsure 用 AI 与数据科学把传统 30 天回款周期 压缩到 0 天。
+        </p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="num">¥164B<span class="unit">+</span></div>
+          <div class="desc">累计为卖家提供的<br>回款总规模</div>
+        </div>
+        <div class="stat">
+          <div class="num">8,000<span class="unit">+</span></div>
+          <div class="desc">活跃跨境卖家<br>覆盖 12 个站点</div>
+        </div>
+        <div class="stat">
+          <div class="num">T+0</div>
+          <div class="desc">销售当日到账<br>不再等待平台周期</div>
+        </div>
+        <div class="stat">
+          <div class="num">99.97<span class="unit">%</span></div>
+          <div class="desc">系统可用性<br>金融级稳定保障</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Product features ============ -->
+  <section class="product">
+    <div class="container">
+      <div class="product-head">
+        <div class="section-eyebrow">产品矩阵</div>
+        <h2 class="section-title">为跨境生意而生的<br>资金加速基础设施</h2>
+        <p class="sub">从单笔订单回款，到全链路资金管理 —— 一套完整产品，覆盖你从首笔订单到上市规模的每一步。</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M5 9l7-7 7 7M5 15l7 7 7-7"/></svg>
+          </div>
+          <h3>FastPay 极速回款</h3>
+          <p>销售即回款，资金 T+0 到账。基于亚马逊订单数据实时授信，让每一单都立即变现。</p>
+          <div class="ft-row">了解 FastPay
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 6h7M6 3l3 3-3 3"/></svg>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background: rgba(255,107,154,0.12); color: #ff3d8a;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <h3>AI 智能风控</h3>
+          <p>14 个维度、3,200+ 数据特征实时建模，毫秒级风险评估，让回款既快又稳。</p>
+          <div class="ft-row" style="color: #ff3d8a;">了解风控引擎
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 6h7M6 3l3 3-3 3"/></svg>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background: rgba(22,199,132,0.12); color: #16c784;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
+          </div>
+          <h3>多币种钱包</h3>
+          <p>USD / EUR / GBP / JPY 一键切换，自动归集与结汇。 跨境收付款全部留在一张账单里。</p>
+          <div class="ft-row" style="color: #16c784;">了解多币种
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 6h7M6 3l3 3-3 3"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Seller testimonials ============ -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="testimonials-head">
+        <div>
+          <div class="section-eyebrow">客户证言</div>
+          <h2 class="section-title">与 Dowsure 一起<br>服务全球跨境电商卖家</h2>
+        </div>
+      </div>
+      <div class="testimonial-grid">
+        <a href="#" class="testimonial-card">
+          <div class="seller-photo">
+            <img src="assets/seller-testimonial-01.png" alt="深圳家居品类跨境卖家">
+            <div class="seller-meta">
+              <div class="seller-name">Lena Chen</div>
+              <div class="seller-role">家居收纳 · Amazon US</div>
+            </div>
+          </div>
+          <p class="seller-quote">“以前爆单最怕钱卡在回款周期里。现在当天销售额能更快动起来，补货不用一直等平台打款。”</p>
+          <span class="seller-link">查看卖家故事
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 6h7M6 3l3 3-3 3"/></svg>
+          </span>
+        </a>
+        <a href="#" class="testimonial-card">
+          <div class="seller-photo">
+            <img src="assets/seller-testimonial-02.png" alt="消费电子跨境卖家">
+            <div class="seller-meta">
+              <div class="seller-name">Kevin Luo</div>
+              <div class="seller-role">消费电子 · Amazon EU</div>
+            </div>
+          </div>
+          <p class="seller-quote">“广告预算以前要算得很紧。FastPay 进来后，热卖款可以边卖边投，不用因为现金流错过窗口期。”</p>
+          <span class="seller-link">查看卖家故事
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 6h7M6 3l3 3-3 3"/></svg>
+          </span>
+        </a>
+        <a href="#" class="testimonial-card">
+          <div class="seller-photo">
+            <img src="assets/seller-testimonial-03.png" alt="户外用品跨境卖家运营负责人">
+            <div class="seller-meta">
+              <div class="seller-name">Mia Zhang</div>
+              <div class="seller-role">户外用品 · 多站点运营</div>
+            </div>
+          </div>
+          <p class="seller-quote">“旺季前最怕库存断档。额度跟订单数据走，我们能更早安排采购和头程，节奏稳很多。”</p>
+          <span class="seller-link">查看卖家故事
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 6h7M6 3l3 3-3 3"/></svg>
+          </span>
+        </a>
+        <a href="#" class="testimonial-card">
+          <div class="seller-photo">
+            <img src="assets/seller-testimonial-04.png" alt="美妆个护跨境品牌卖家">
+            <div class="seller-meta">
+              <div class="seller-name">Eric Wu</div>
+              <div class="seller-role">美妆个护 · 品牌出海</div>
+            </div>
+          </div>
+          <p class="seller-quote">“我们更看重流程干净透明。店铺授权后系统自动评估，用款和还款路径都清楚，财务也好对账。”</p>
+          <span class="seller-link">查看卖家故事
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 6h7M6 3l3 3-3 3"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Official partnership ============ -->
+  <section class="official">
+    <div class="container">
+      <div class="official-panel">
+        <div class="official-grid">
+          <div>
+            <div class="official-lockup">
+              <div class="official-badge">Official · Exclusive</div>
+              <img src="assets/fastpay-amazon-lending-logo.png" alt="Amazon Lending × FastPay 极速回款 Powered by Dowsure">
+            </div>
+            <h2 class="official-title">中国区<span class="accent">唯一授权</span>，Amazon Lending 官方合作。</h2>
+            <p class="official-copy">
+              FastPay 是 <strong>亚马逊贷款计划</strong> 面向中国跨境卖家的自动回款合作伙伴。
+              从 SKU 到回款，Amazon 与 Dowsure 数据直连，资金路径清晰可审计。
+            </p>
+            <div class="official-points">
+              <div class="official-point">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v6c0 5-3.4 7.6-8 9-4.6-1.4-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+                官方账户路径
+              </div>
+              <div class="official-point">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                运营数据实时同步
+              </div>
+              <div class="official-point">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 4v6c0 4.4-2.8 7.8-7 10-4.2-2.2-7-5.6-7-10V6l7-4z"/><path d="M8 12h8"/></svg>
+                无第三方资金通道
+              </div>
+              <div class="official-point">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L9 18l-5-5"/></svg>
+                不押货、不抵押
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ How it works ============ -->
+  <section class="flow">
+    <div class="container">
+      <div class="flow-wrapper">
+        <div class="section-eyebrow">运作原理</div>
+        <h2 class="section-title">从订单生成<br>到资金到账，4 步。</h2>
+        <p class="sub">无需更换运营节奏，FastPay 像一层加速器一样接入你现有的店铺系统。</p>
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="dot"></div>
+            <div class="step-num">STEP 01</div>
+            <div class="step-title">连接店铺</div>
+            <div class="step-desc">使用亚马逊 SP-API 一键授权， 5 分钟完成接入，无需技术开发。</div>
+          </div>
+          <div class="flow-step">
+            <div class="dot"></div>
+            <div class="step-num">STEP 02</div>
+            <div class="step-title">AI 风控授信</div>
+            <div class="step-desc">系统自动读取销售数据， 实时给出额度与利率方案。</div>
+          </div>
+          <div class="flow-step">
+            <div class="dot"></div>
+            <div class="step-num">STEP 03</div>
+            <div class="step-title">订单即时变现</div>
+            <div class="step-desc">每笔已发货订单即可申请 FastPay， 资金按天计息，灵活提还。</div>
+          </div>
+          <div class="flow-step">
+            <div class="dot"></div>
+            <div class="step-num">STEP 04</div>
+            <div class="step-title">平台回款自动核销</div>
+            <div class="step-desc">亚马逊回款时自动归还本息， 全流程零人工干预。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Final CTA ============ -->
+  <section class="final-cta">
+    <div class="container">
+      <div class="section-eyebrow">现在开始</div>
+      <h2>让你的下一笔订单，<br><span class="accent">5 分钟后到账。</span></h2>
+      <p class="sub">免费开通 · 无最低门槛 · 按笔计费，用多少付多少。</p>
+      <div class="cta-row">
+        <a href="#" class="btn btn-cta-primary">免费开通账户
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 6h7M6 3l3 3-3 3"/></svg>
+        </a>
+        <a href="#" class="btn btn-cta-ghost">预约 1v1 咨询</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Footer ============ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="partner-logo" aria-label="Amazon Lending × FastPay 极速回款, powered by Dowsure">
+            <img src="assets/fastpay-amazon-lending-logo.png" alt="Amazon Lending × FastPay 极速回款 Powered by Dowsure">
+          </a>
+          <p>用 AI 为跨境卖家提供极速、可信赖的金融基础设施。</p>
+        </div>
+        <div>
+          <h4>产品</h4>
+          <ul>
+            <li><a href="#">FastPay 极速回款</a></li>
+            <li><a href="#">多币种钱包</a></li>
+            <li><a href="#">AI 风控</a></li>
+            <li><a href="#">API 文档</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>解决方案</h4>
+          <ul>
+            <li><a href="#">亚马逊卖家</a></li>
+            <li><a href="#">独立站</a></li>
+            <li><a href="#">大卖企业</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>资源</h4>
+          <ul>
+            <li><a href="#">客户故事</a></li>
+            <li><a href="#">博客</a></li>
+            <li><a href="#">帮助中心</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>公司</h4>
+          <ul>
+            <li><a href="#">关于我们</a></li>
+            <li><a href="#">加入我们</a></li>
+            <li><a href="#">合作咨询</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Dowsure Technologies. 保留所有权利.</span>
+        <span>持牌金融机构 · ICP 备 2024xxxxxx 号</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>
